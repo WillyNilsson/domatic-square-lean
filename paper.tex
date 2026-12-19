@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Domatic numbers of a Cartesian square are not bounded\\ by those of the factor}
+\author{Willy Nilsson\\ \small Independent researcher}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A total domatic $k$-colouring of a graph gives every vertex neighbours of all $k$ colours, and a
+domatic $k$-colouring asks the same of closed neighbourhoods. Write $d_t(G)$ and $d(G)$ for the
+largest such $k$. Francis and Rajendraprasad conjectured that
+$d_t(G\cp H)\le 2\max\{d_t(G),d_t(H)\}+1$ and $d(G\cp H)\le 2\max\{d(G),d(H)\}+1$ for graphs without
+isolated vertices. Both conjectures are false. A product on $21$ vertices already violates the first.
+For every $n\ge 1$ we construct a finite graph $G_n$ without isolated vertices such that
+$d_t(G_n)=1$ and $d(G_n)\le 3$, while $d_t(G_n\cp G_n)\ge n+1$ and $d(G_n\cp G_n)\ge n+1$. Hence no
+function of $d_t(G)$, or of $d(G)$, bounds either parameter of $G\cp G$. The general statement is
+verified in Lean~4 using only the standard library.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected and have no isolated vertices. A colouring of the
+vertices of $G$ with $k$ colours is a \emph{total domatic $k$-colouring} if every vertex has a
+neighbour of each colour, and a \emph{domatic $k$-colouring} if every closed neighbourhood contains
+every colour. The \emph{total domatic number} $d_t(G)$ and the \emph{domatic number} $d(G)$ are the
+largest $k$ for which such colourings exist; see \cite{CDH}. A total domatic colouring is domatic, so
+$d_t(G)\le d(G)$, and $d_t(G)\ge 1$ because no vertex is isolated. The Cartesian product $G\cp H$ has
+vertex set $V(G)\times V(H)$, with $(g,h)$ adjacent to $(g',h')$ when $g=g'$ and $hh'\in E(H)$, or
+$h=h'$ and $gg'\in E(G)$.
+
+Francis and Rajendraprasad \cite{FR,FRarxiv} proved several lower bounds for $d_t(G\cp H)$ and
+$d(G\cp H)$ in terms of the factors. In the other direction they wrote that they had not been able to
+prove any upper bound for $d_t(G\cp G)$ in terms of $d_t(G)$, and they proposed the following
+\cite[Conjectures 6.1 and 6.2]{FRarxiv}: for graphs $G$ and $H$ without isolated vertices,
+\[
+ d_t(G\cp H)\le 2\max\{d_t(G),d_t(H)\}+1
+ \qquad\text{and}\qquad
+ d(G\cp H)\le 2\max\{d(G),d(H)\}+1 .
+\]
+
+\begin{theorem}\label{thm:small}
+Let $F$ consist of three triangles sharing one vertex and let $K_3$ be a triangle. Then
+$d_t(F)=d_t(K_3)=1$ and $d_t(F\cp K_3)=4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:family}
+For every integer $n\ge 1$ there is a finite graph $G_n$ without isolated vertices such that
+$d_t(G_n)=1$, $d(G_n)\le 3$, and $G_n\cp G_n$ has a total domatic $(n+1)$-colouring. In particular
+$d_t(G_n\cp G_n)\ge n+1$ and $d(G_n\cp G_n)\ge n+1$.
+\end{theorem}
+
+Theorem~\ref{thm:small} contradicts the first conjecture, whose right-hand side is $3$.
+Theorem~\ref{thm:family} contradicts the first conjecture for $n\ge 3$ and the second for $n\ge 7$,
+where the right-hand sides are at most $3$ and $7$.
+
+\begin{corollary}
+There is no function $\varphi$ with $d_t(G\cp G)\le\varphi(d_t(G))$ for all graphs $G$ without isolated
+vertices, and none with $d(G\cp G)\le\varphi(d(G))$.
+\end{corollary}
+
+\section{The example on 21 vertices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Let $F$ have centre $c$ and triangles $\{c,a_i,b_i\}$ for $i\in\Z_3$. In a total domatic $2$-colouring
+of $F$ the two neighbours $c,b_i$ of $a_i$ have different colours, and so do the neighbours $c,a_i$ of
+$b_i$. Then every neighbour of $c$ has the colour different from that of $c$, so $c$ sees one colour
+only. Hence $d_t(F)=1$. In $K_3$ each vertex has two neighbours, so a total domatic $2$-colouring
+would give the three vertices pairwise different colours. Hence $d_t(K_3)=1$.
+
+Identify $V(K_3)$ with $\Z_3$ and colour $F\cp K_3$ with colours $\{0,1,2,\star\}$ by
+\[
+ (c,h)\mapsto\star,\qquad (a_i,h)\mapsto h+i,\qquad (b_i,h)\mapsto h+i .
+\]
+The neighbours of $(a_i,h)$ are $(c,h)$, $(b_i,h)$, $(a_i,h+1)$ and $(a_i,h-1)$, with colours $\star$,
+$h+i$, $h+i+1$ and $h+i-1$; the same holds for $(b_i,h)$. The neighbours of $(c,h)$ are $(c,h\pm1)$
+with colour $\star$, and $(a_i,h),(b_i,h)$ for $i\in\Z_3$ with colours $h,h+1,h+2$. So every vertex has
+neighbours of all four colours and $d_t(F\cp K_3)\ge 4$. Equality holds because $(a_i,h)$ has degree
+$4$.
+\end{proof}
+
+\section{The general construction}
+
+Fix $n\ge 1$ and write $C=\Z_{n+1}$. The graph $G_n$ has two kinds of vertices. The \emph{cells} are
+the pairs $(x,y)\in C\times C$. The \emph{tests} are the triples $(\beta,f,a)$ with
+$\beta\in\{\mathrm{r},\mathrm{c}\}$, $f\colon C\to C$ any function and $a\in C$. The only edges join
+cells to tests:
+\[
+ (\mathrm{r},f,a)\sim(x,y)\iff y=f(x),\qquad (\mathrm{c},f,a)\sim(x,y)\iff x=f(y).
+\]
+So a test of kind $\mathrm{r}$ is joined to one cell in each row $\{x\}\times C$, a test of kind
+$\mathrm{c}$ to one cell in each column $C\times\{y\}$, and the label $a$ plays no role in adjacency.
+The graph is finite, simple and bipartite. The cell $(x,y)$ is adjacent to $(\mathrm{r},f,0)$ for the
+constant function $f\equiv y$, and every test is adjacent to $n+1$ cells, so there are no isolated
+vertices.
+
+\begin{lemma}\label{lem:two}
+$G_n$ has no total domatic $2$-colouring. Hence $d_t(G_n)=1$.
+\end{lemma}
+
+\begin{proof}
+Suppose the vertices are coloured red and blue. If some row $\{x\}\times C$ is entirely blue, the
+test $(\mathrm{c},f,0)$ with $f\equiv x$ is adjacent exactly to the cells of that row and has no red
+neighbour. Otherwise every row $x$ contains a red cell $(x,f(x))$, and the test $(\mathrm{r},f,0)$ is
+adjacent exactly to these cells and has no blue neighbour.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+If a graph has a domatic $4$-colouring, it has a total domatic $2$-colouring. Hence $d(G_n)\le 3$.
+\end{lemma}
+
+\begin{proof}
+Write the four colours as pairs of bits and let $p(v)=(p_1(v),p_2(v))$. Given a vertex $v$ and a bit
+$\varepsilon$, the closed neighbourhood of $v$ contains a vertex $w$ with
+$p(w)=(\varepsilon,1-p_2(v))$. Then $w\ne v$, so $w$ is a neighbour of $v$ with $p_1(w)=\varepsilon$.
+Thus $p_1$ is a total domatic $2$-colouring.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+$G_n\cp G_n$ has a total domatic colouring with the $n+1$ colours of $C$.
+\end{lemma}
+
+\begin{proof}
+For a cell $(x,y)$ and $\beta\in\{\mathrm{r},\mathrm{c}\}$ put $\pi_{\mathrm{r}}(x,y)=x$ and
+$\pi_{\mathrm{c}}(x,y)=y$. Let $s$, $s'$ be cells and $T=(\beta,f,a)$, $T'=(\beta',f',a')$ tests, and
+define
+\[
+ \phi(s,s')=0,\qquad \phi(T,s')=a+\pi_{\beta}(s'),\qquad
+ \phi(s,T')=a'+\pi_{\bar\beta'}(s),\qquad \phi(T,T')=a+a',
+\]
+where $\bar{\mathrm r}=\mathrm c$ and $\bar{\mathrm c}=\mathrm r$. Fix a colour $k\in C$. We find a
+neighbour of colour $k$ for each vertex of the product.
+
+\emph{Vertex $(s,s')$ with $s=(x,y)$, $s'=(u,z)$.} The test $T=(\mathrm r,f,a)$ with $f\equiv y$ is
+adjacent to $s$, and $\phi(T,s')=a+u$. Take $a=k-u$.
+
+\emph{Vertex $(s,T')$ with $s=(x,y)$.} With the same $T$, $\phi(T,T')=a+a'$. Take $a=k-a'$.
+
+\emph{Vertex $(T,s')$ with $s'=(u,z)$.} The test $T'=(\mathrm r,f',a')$ with $f'\equiv z$ is adjacent
+to $s'$, and $\phi(T,T')=a+a'$. Take $a'=k-a$.
+
+\emph{Vertex $(T,T')$.} If $\beta=\mathrm r$ and $\beta'=\mathrm r$, the cell $s'=(e,f'(e))$ is
+adjacent to $T'$ and $\phi(T,s')=a+e$; take $e=k-a$. If $\beta=\mathrm c$ and $\beta'=\mathrm c$,
+the cell $s'=(f'(e),e)$ is adjacent to $T'$ and $\phi(T,s')=a+e$; take $e=k-a$. If $\beta=\mathrm r$
+and $\beta'=\mathrm c$, the cell $s=(e,f(e))$ is adjacent to $T$ and $\phi(s,T')=a'+e$; take
+$e=k-a'$. If $\beta=\mathrm c$ and $\beta'=\mathrm r$, the cell $s=(f(e),e)$ is adjacent to $T$ and
+$\phi(s,T')=a'+e$; take $e=k-a'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Combine Lemmas~\ref{lem:two}, \ref{lem:four} and \ref{lem:square}. A total domatic colouring is
+domatic, which gives the bound on $d(G_n\cp G_n)$.
+\end{proof}
+
+\begin{remark}
+The graph $G_n$ has $(n+1)^2+2(n+1)^{n+2}$ vertices. The mechanism is that a test cannot tell which
+cell of a row or column it will meet, which defeats every $2$-colouring of $G_n$, while in the square
+the two coordinates can make opposite guesses about the kind of the other test.
+\end{remark}
+
+\section{Verification}
+
+Theorem~\ref{thm:family} is formalized in Lean~4 \cite{Lean4} in the file \texttt{Square.lean}, which
+imports only the standard library. Its final theorem \texttt{SquareExample.unboundedSquare} states
+that for every $n$ there are a type $V$ and a relation on $V$ that is symmetric, irreflexive and
+without isolated vertices, with $V$ nonempty and listed by a finite list, such that no colouring with
+two colours is total domatic, no colouring with four colours is domatic, and the Cartesian square has
+a colouring with $n+1$ colours that is both total domatic and domatic. The definitions of the two
+colouring notions and of the Cartesian product are stated in the file and match those above. Lean
+reports the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The file
+compiles with Lean 4.33.1.
+
+The script \texttt{verify.py} checks Theorem~\ref{thm:small} exhaustively, checks
+Lemma~\ref{lem:two} for $n=1$ over all $2^{20}$ colourings, and checks the colouring of
+Lemma~\ref{lem:square} at every vertex of $G_n\cp G_n$ for $n=1,2$. The Lean file does not cover
+Theorem~\ref{thm:small}; its proof is the short argument above together with this script.
+
+\section*{Contributions and use of AI}
+
+Willy Nilsson directed the project. ChatGPT (GPT-6.3 Astra) found the constructions and wrote the
+original Lean proof. Claude (Fable 5.2) compared the Lean definitions with the published conjectures,
+ported the proof to Lean 4.33.1, wrote the verification script and wrote this manuscript. The author
+did not check the mathematics by hand and relies on the machine verification and on the AI review.
+No human expert has reviewed this note.
+
+\begin{thebibliography}{9}
+\bibitem{CDH} E.~J.~Cockayne, R.~M.~Dawes and S.~T.~Hedetniemi, Total domination in graphs,
+\emph{Networks} \textbf{10} (1980), 211--219. \href{https://doi.org/10.1002/net.3230100304}{doi:10.1002/net.3230100304}
+\bibitem{FR} P.~Francis and D.~Rajendraprasad, On domatic and total domatic numbers of Cartesian
+products of graphs, \emph{Bull. Malays. Math. Sci. Soc.} \textbf{46} (2023), article 114.
+\href{https://doi.org/10.1007/s40840-023-01504-3}{doi:10.1007/s40840-023-01504-3}
+\bibitem{FRarxiv} P.~Francis and D.~Rajendraprasad, On domatic and total domatic numbers of product
+graphs, \href{https://arxiv.org/abs/2103.10713}{arXiv:2103.10713} (2021).
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer (2021),
+625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}
+\end{thebibliography}
+
+\end{document}

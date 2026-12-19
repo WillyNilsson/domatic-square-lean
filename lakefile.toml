@@ -1,0 +1,10 @@
+name = "Square"
+version = "0.1.0"
+defaultTargets = ["Square"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Square"
